@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="card login-hero">
+    <view class="login-hero__title">欢迎使用会议室预约平台</view>
+    <view class="login-hero__desc">登录后可发起会议预约、查看个人预约记录，并按账号权限自动开放管理员功能。</view>
+    <button class="button-primary login-hero__button" loading="{{loading}}" disabled="{{loading}}" bindtap="loginByWechat">微信一键登录</button>
+    <view wx:if="{{!wechatLoginEnabled}}" class="login-hero__tip">当前环境使用本地登录模拟方式联调，界面仍保持与微信一键登录一致的操作流程。</view>
+    <view wx:if="{{adminBindingEnabled}}" class="login-hero__tip">已启用管理员权限识别，命中授权名单的账号登录后可直接进入管理工作台。</view>
+    <view wx:for="{{tips}}" wx:key="*this" class="login-hero__item">- {{item}}</view>
+  </view>
+
+  <view wx:if="{{currentUserId}}" class="login-actions">
+    <button class="button-primary login-action" bindtap="goProfile">完善个人资料</button>
+    <button class="button-ghost login-action" bindtap="logout">退出当前登录</button>
+  </view>
+</view>

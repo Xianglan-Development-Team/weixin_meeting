@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="card filter-card">
+    <view class="section-row room-filter__top">
+      <view class="field-label room-filter__title">预约筛选</view>
+      <view class="room-filter__calendar" bindtap="goCalendar">查看周/月日历</view>
+    </view>
+
+    <view class="field-label">预约日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange" disabled="{{loading}}">
+      <view class="picker">{{date}}</view>
+    </picker>
+
+    <view class="field-label filter-card__label">参会人数</view>
+    <input class="input" type="number" placeholder="输入参会人数，系统将推荐更合适会议室" value="{{attendeeCount}}" bindinput="onAttendeeCountInput" disabled="{{loading}}" />
+
+    <view class="field-label filter-card__label">会议室状态</view>
+    <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange" disabled="{{loading}}">
+      <view class="picker">{{statusOptions[statusIndex].label}}</view>
+    </picker>
+
+    <view class="field-label filter-card__label">关键词</view>
+    <input class="input" placeholder="输入会议室名称、位置或备注" value="{{keyword}}" bindinput="onKeywordInput" disabled="{{loading}}" />
+
+    <view class="filter-card__actions">
+      <button class="button-primary filter-card__button room-filter__button" bindtap="onSearch" loading="{{loading}}" disabled="{{loading}}">搜索会议室</button>
+      <button class="button-ghost filter-card__button room-filter__button" bindtap="onReset" disabled="{{loading}}">重置</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card room-summary-card muted">系统正在根据日期、人数和状态刷新会议室列表...</view>
+
+  <view wx:for="{{rooms}}" wx:key="id" class="card room-item" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="room-item__top">
+      <view>
+        <view class="room-item__name">{{item.name}}</view>
+        <view class="muted">{{item.location}} · 容纳 {{item.capacity}} 人</view>
+      </view>
+      <view class="{{item.statusClass}}">{{item.statusText}}</view>
+    </view>
+    <view wx:if="{{item.recommended}}" class="room-item__recommend">推荐会议室</view>
+    <view wx:if="{{item.recommend_reason}}" class="room-item__recommend-text">{{item.recommend_reason}}</view>
+    <view class="room-item__equipment">{{item.equipmentText}}</view>
+    <view wx:if="{{item.remarks}}" class="room-item__meta">备注：{{item.remarks}}</view>
+    <view wx:if="{{item.has_special_lock}}" class="room-item__lock">特殊时段：{{item.specialLockText}}</view>
+    <view class="room-item__action">查看详情并预约</view>
+  </view>
+
+  <view wx:if="{{!loading && !rooms.length}}" class="card room-summary-card muted">暂无符合当前条件的会议室，请调整人数、状态或关键词后重试。</view>
+</view>

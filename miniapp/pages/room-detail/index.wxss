@@ -1,0 +1,43 @@
+.detail-card,
+.date-card,
+.booking-item,
+.empty-list {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.detail-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.detail-card__name,
+.booking-item__title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.detail-card__meta {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #495647;
+}
+
+.detail-card__lock {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #8a5a14;
+}
+
+.detail-card__calendar {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #335c3b;
+}
+
+.reserve-button {
+  margin-top: 24rpx;
+}

@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="section-row">
+    <view class="section-title">用户管理</view>
+    <view class="section-subtitle">设置管理员账号</view>
+  </view>
+
+  <view class="card user-filter-card">
+    <view class="field-label">角色筛选</view>
+    <picker mode="selector" range="{{roleOptions}}" range-key="label" value="{{roleIndex}}" bindchange="onRoleChange" disabled="{{loading || savingId}}">
+      <view class="picker">{{roleOptions[roleIndex].label}}</view>
+    </picker>
+
+    <view class="field-label user-filter-card__label">关键词</view>
+    <input class="input" placeholder="搜索姓名、部门、手机号或 openid" value="{{keyword}}" bindinput="onKeywordInput" disabled="{{loading || savingId}}" />
+
+    <button class="button-primary user-filter-card__button" bindtap="onSearch" loading="{{loading}}" disabled="{{loading || savingId}}">刷新列表</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="card user-empty-card">正在加载用户列表...</view>
+
+  <view wx:for="{{users}}" wx:key="id" class="card user-card">
+    <view class="user-card__top">
+      <view>
+        <view class="user-card__name">{{item.name}}</view>
+        <view class="user-card__meta">{{item.department || '未填写部门'}} · {{item.roleText}}</view>
+      </view>
+      <view class="pill {{item.role === 'admin' ? 'pill--ok' : 'pill--warn'}}">{{item.roleText}}</view>
+    </view>
+
+    <view class="user-card__meta">手机号：{{item.phone || '未填写'}}</view>
+    <view class="user-card__meta">OpenID：{{item.open_id || '暂无'}}</view>
+
+    <view wx:if="{{item.can_edit}}" class="user-card__actions">
+      <button wx:if="{{item.role !== 'admin'}}" class="button-primary user-card__button" data-id="{{item.id}}" data-name="{{item.name}}" data-role="admin" bindtap="updateRole" loading="{{savingId === item.id}}" disabled="{{loading || savingId}}">设为管理员</button>
+      <button wx:else class="button-ghost user-card__button" data-id="{{item.id}}" data-name="{{item.name}}" data-role="user" bindtap="updateRole" loading="{{savingId === item.id}}" disabled="{{loading || savingId}}">改为普通用户</button>
+    </view>
+
+    <view wx:else class="user-card__tip">当前登录管理员不可在此页面修改自己的角色。</view>
+  </view>
+
+  <view wx:if="{{!loading && !users.length}}" class="card user-empty-card">暂无符合条件的用户。</view>
+</view>

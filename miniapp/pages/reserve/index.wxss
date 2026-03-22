@@ -1,0 +1,47 @@
+.form-card {
+  padding: 24rpx;
+}
+
+.form-card__room {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.form-card__meta,
+.form-card__lock {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #556352;
+}
+
+.form-card__lock {
+  color: #8a5a14;
+}
+
+.field-block {
+  margin-top: 22rpx;
+}
+
+.field-row {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.field-half {
+  flex: 1;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: #f8faf6;
+  border: 1rpx solid #d8e2d6;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  line-height: 1.6;
+}

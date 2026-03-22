@@ -1,0 +1,33 @@
+<view class="page" wx:if="{{room}}">
+  <view class="card detail-card">
+    <view class="detail-card__top">
+      <view>
+        <view class="detail-card__name">{{room.name}}</view>
+        <view class="muted">{{room.location}} · 容纳 {{room.capacity}} 人</view>
+      </view>
+      <view class="{{room.statusClass}}">{{room.statusText}}</view>
+    </view>
+    <view class="detail-card__meta">设备：{{room.equipmentText}}</view>
+    <view class="detail-card__meta">说明：{{room.description}}</view>
+    <view wx:if="{{room.remarks}}" class="detail-card__meta">备注：{{room.remarks}}</view>
+    <view wx:if="{{room.has_special_lock}}" class="detail-card__lock">特殊时段：{{room.specialLockText}}</view>
+    <view class="detail-card__calendar" bindtap="goCalendar">查看该会议室周/月占用日历</view>
+  </view>
+
+  <view class="card date-card">
+    <view class="field-label">查看日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="picker">{{date}}</view>
+    </picker>
+  </view>
+
+  <view class="section-title">当日预约安排</view>
+  <view wx:if="{{room.reservations.length === 0}}" class="card empty-list muted">该日期暂无预约</view>
+  <view wx:for="{{room.reservations}}" wx:key="id" class="card booking-item">
+    <view class="booking-item__title">{{item.title}}</view>
+    <view class="muted">{{item.start_time}} - {{item.end_time}} · {{item.statusText}}</view>
+    <view class="muted">预约人：{{item.user.name}}</view>
+  </view>
+
+  <button class="button-primary reserve-button" bindtap="goReserve" disabled="{{!room.canReserve}}">预约该会议室</button>
+</view>

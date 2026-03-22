@@ -1,0 +1,78 @@
+.filter-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-card__label {
+  margin-top: 18rpx;
+}
+
+.filter-card__actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.filter-card__button {
+  flex: 1;
+}
+
+.result-summary {
+  margin-bottom: 18rpx;
+  font-size: 26rpx;
+  color: #586654;
+}
+
+.loading-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.loading-card__text {
+  font-size: 26rpx;
+  color: #586654;
+  line-height: 1.7;
+}
+
+.admin-reservation-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.admin-reservation-card__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.admin-reservation-card__meta {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #4d594b;
+}
+
+.admin-reservation-card__action {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  color: #a24b33;
+}
+
+.admin-reservation-card__action--disabled {
+  color: #9aa49a;
+}
+
+.empty-card {
+  padding: 30rpx 24rpx;
+}
+
+.empty-card__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #263324;
+}
+
+.empty-card__text {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #61705f;
+}

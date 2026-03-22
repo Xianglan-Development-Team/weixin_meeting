@@ -1,0 +1,117 @@
+.hero {
+  padding: 30rpx;
+  margin-bottom: 28rpx;
+  background: linear-gradient(135deg, #f9fbf4 0%, #e6efdf 100%);
+}
+
+.identity-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.identity-card__label {
+  font-size: 24rpx;
+  color: #55705a;
+}
+
+.identity-card__name {
+  margin-top: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #223326;
+}
+
+.identity-card__desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #566454;
+}
+
+.identity-card__button {
+  margin-top: 20rpx;
+}
+
+.identity-card__actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 20rpx;
+}
+
+.identity-card__half {
+  flex: 1;
+}
+
+.hero__label {
+  font-size: 24rpx;
+  color: #55705a;
+}
+
+.hero__date {
+  margin-top: 10rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #213325;
+}
+
+.hero__count {
+  margin-top: 18rpx;
+  font-size: 30rpx;
+  color: #335c3b;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 28rpx;
+}
+
+.hero__button {
+  flex: 1;
+}
+
+.hero__calendar {
+  margin-top: 22rpx;
+  font-size: 26rpx;
+  color: #335c3b;
+}
+
+.room-card,
+.schedule-card,
+.empty-card {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.room-card__top,
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-card__name,
+.schedule-card__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.room-card__link {
+  margin-top: 16rpx;
+  font-size: 25rpx;
+  color: #335c3b;
+}
+
+.section-link {
+  color: #335c3b;
+  font-size: 26rpx;
+}
+
+.section-link--spaced {
+  margin-left: 24rpx;
+}
+
+.section-link--muted {
+  color: #7a8679;
+}

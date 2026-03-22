@@ -1,0 +1,160 @@
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-link {
+  color: #335c3b;
+  font-size: 26rpx;
+}
+
+.filter-card,
+.admin-room-card,
+.admin-room-form,
+.special-rule-form,
+.special-rule-card,
+.empty-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.admin-room-section-title {
+  margin-top: 12rpx;
+}
+
+.filter-card__label {
+  margin-top: 18rpx;
+}
+
+.filter-card__actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.filter-card__button {
+  flex: 1;
+}
+
+.result-summary {
+  margin-bottom: 18rpx;
+  font-size: 26rpx;
+  color: #586654;
+}
+
+.loading-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.loading-card__text {
+  font-size: 26rpx;
+  color: #586654;
+  line-height: 1.7;
+}
+
+.admin-room-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.admin-room-card__name {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.admin-room-card__meta {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #4f5b4d;
+}
+
+.admin-room-card__fault {
+  color: #8a5a14;
+}
+
+.admin-room-card__actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 18rpx;
+}
+
+.admin-room-card__action {
+  font-size: 26rpx;
+  color: #335c3b;
+}
+
+.admin-room-card__action--danger {
+  color: #a24b33;
+}
+
+.admin-room-card__action--disabled {
+  color: #9aa49a;
+}
+
+.special-rule-form__title,
+.special-rule-card__title,
+.empty-card__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #263324;
+}
+
+.special-rule-card__meta {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #556352;
+}
+
+.field-row {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.field-half {
+  flex: 1;
+}
+
+.field-block {
+  margin-top: 22rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background: #f8faf6;
+  border: 1rpx solid #d8e2d6;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.admin-room-form__title,
+.special-rule-form__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #263324;
+}
+
+.admin-room-form__actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.admin-room-form__button {
+  flex: 1;
+}
+
+.empty-card__text {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #61705f;
+}

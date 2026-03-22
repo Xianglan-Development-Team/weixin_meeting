@@ -1,0 +1,36 @@
+.stats-filter-card,
+.stats-summary-card,
+.stats-room-card,
+.stats-empty-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.stats-filter-card__button {
+  margin-top: 24rpx;
+}
+
+.stats-summary-card__title,
+.stats-room-card__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #263324;
+}
+
+.stats-summary-card__item,
+.stats-room-card__meta,
+.stats-empty-card {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #556352;
+}
+
+.field-row {
+  display: flex;
+  gap: 18rpx;
+}
+
+.field-half {
+  flex: 1;
+}

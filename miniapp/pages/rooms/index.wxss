@@ -1,0 +1,90 @@
+.filter-card,
+.room-item {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.room-summary-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.room-filter__top {
+  align-items: center;
+}
+
+.room-filter__title {
+  margin-bottom: 0;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.room-filter__calendar {
+  font-size: 25rpx;
+  color: #335c3b;
+}
+
+.filter-card__label {
+  margin-top: 18rpx;
+}
+
+.filter-card__button {
+  margin-top: 20rpx;
+}
+
+.filter-card__actions {
+  display: flex;
+  gap: 18rpx;
+}
+
+.room-filter__button {
+  flex: 1;
+}
+
+.room-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.room-item__name {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.room-item__equipment {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #4c5a4b;
+}
+
+.room-item__recommend {
+  display: inline-block;
+  margin-top: 16rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #e6efe0;
+  color: #2f5d35;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.room-item__recommend-text,
+.room-item__meta,
+.room-item__lock {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #536151;
+}
+
+.room-item__lock {
+  color: #8a5a14;
+}
+
+.room-item__action {
+  margin-top: 18rpx;
+  color: #335c3b;
+  font-size: 26rpx;
+}

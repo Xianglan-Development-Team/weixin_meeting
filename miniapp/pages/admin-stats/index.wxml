@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="section-title">使用率统计</view>
+
+  <view class="card stats-filter-card">
+    <view class="field-row">
+      <view class="field-half">
+        <view class="field-label">开始日期</view>
+        <picker mode="date" value="{{filters.startDate}}" data-key="startDate" bindchange="onDateChange" disabled="{{loading}}">
+          <view class="picker">{{filters.startDate}}</view>
+        </picker>
+      </view>
+      <view class="field-half">
+        <view class="field-label">结束日期</view>
+        <picker mode="date" value="{{filters.endDate}}" data-key="endDate" bindchange="onDateChange" disabled="{{loading}}">
+          <view class="picker">{{filters.endDate}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <button class="button-primary stats-filter-card__button" bindtap="onSearch" loading="{{loading}}" disabled="{{loading}}">刷新统计</button>
+  </view>
+
+  <view wx:if="{{stats}}" class="card stats-summary-card">
+    <view class="stats-summary-card__title">统计概览</view>
+    <view class="stats-summary-card__item">统计范围：{{stats.start_date}} 至 {{stats.end_date}}</view>
+    <view class="stats-summary-card__item">预约总数：{{stats.total_reservations}} 次</view>
+    <view class="stats-summary-card__item">总使用时长：{{stats.total_usage_minutes}} 分钟</view>
+    <view class="stats-summary-card__item">总体使用率：{{stats.overall_usage_rate}}%</view>
+    <view class="stats-summary-card__item">高峰时段：{{stats.peak_slot}}</view>
+  </view>
+
+  <view wx:if="{{stats}}" class="card stats-summary-card">
+    <view class="stats-summary-card__title">热门会议室排行</view>
+    <view wx:for="{{stats.ranking}}" wx:key="id" class="stats-summary-card__item">{{item.rank}}. {{item.name}} · {{item.usage_count}} 次 · {{item.usage_rate}}%</view>
+  </view>
+
+  <view wx:for="{{stats ? stats.rooms : []}}" wx:key="id" class="card stats-room-card">
+    <view class="stats-room-card__title">{{item.name}}</view>
+    <view class="stats-room-card__meta">位置：{{item.location}}</view>
+    <view class="stats-room-card__meta">预约次数：{{item.usage_count}}</view>
+    <view class="stats-room-card__meta">使用时长：{{item.usage_minutes}} 分钟</view>
+    <view class="stats-room-card__meta">可用时长：{{item.available_minutes}} 分钟</view>
+    <view class="stats-room-card__meta">使用率：{{item.usage_rate}}%</view>
+    <view class="stats-room-card__meta">高峰时段：{{item.peak_slot}}</view>
+    <view class="stats-room-card__meta">特殊规则数：{{item.special_rule_count}}</view>
+    <view class="stats-room-card__meta">设备故障：{{item.fault_note || '无'}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card stats-empty-card">正在统计会议室使用情况...</view>
+  <view wx:if="{{!loading && !stats}}" class="card stats-empty-card">暂无统计数据，请先执行一次查询。</view>
+</view>

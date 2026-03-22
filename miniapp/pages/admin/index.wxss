@@ -1,0 +1,36 @@
+.admin-hero,
+.admin-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.admin-hero__title,
+.admin-card__title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #223326;
+  margin-bottom: 10rpx;
+}
+
+.admin-hero__desc,
+.admin-card__desc {
+  font-size: 26rpx;
+  color: #566454;
+  line-height: 1.6;
+}
+
+.admin-hero__meta {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #6f7a6d;
+}
+
+.admin-hero__button {
+  margin-top: 22rpx;
+}
+
+.admin-card__link {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  color: #335c3b;
+}

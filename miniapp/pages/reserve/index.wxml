@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="card form-card" wx:if="{{room}}">
+    <view class="form-card__room">{{room.name}}</view>
+    <view class="muted">{{room.location}} · 容纳 {{room.capacity}} 人</view>
+    <view wx:if="{{room.remarks}}" class="form-card__meta">备注：{{room.remarks}}</view>
+    <view wx:if="{{room.has_special_lock}}" class="form-card__lock">特殊时段：{{room.specialLockText}}</view>
+
+    <view class="field-block">
+      <view class="field-label">会议主题</view>
+      <input class="input" placeholder="请输入会议主题" data-key="title" value="{{form.title}}" bindinput="updateField" />
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">预约日期</view>
+      <picker mode="date" value="{{form.reservationDate}}" data-key="reservationDate" bindchange="updateField">
+        <view class="picker">{{form.reservationDate}}</view>
+      </picker>
+    </view>
+
+    <view class="field-row">
+      <view class="field-half">
+        <view class="field-label">开始时间</view>
+        <picker mode="time" value="{{form.startTime}}" data-key="startTime" bindchange="updateField">
+          <view class="picker">{{form.startTime}}</view>
+        </picker>
+      </view>
+      <view class="field-half">
+        <view class="field-label">结束时间</view>
+        <picker mode="time" value="{{form.endTime}}" data-key="endTime" bindchange="updateField">
+          <view class="picker">{{form.endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">参会人数</view>
+      <input class="input" type="number" placeholder="请输入参会人数" data-key="attendeeCount" value="{{form.attendeeCount}}" bindinput="updateField" />
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">用途说明</view>
+      <textarea class="textarea" placeholder="请输入会议用途" data-key="purpose" value="{{form.purpose}}" bindinput="updateField"></textarea>
+    </view>
+
+    <button class="button-primary" bindtap="submitReservation" loading="{{saving}}">提交预约</button>
+  </view>
+</view>

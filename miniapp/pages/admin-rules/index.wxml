@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="section-title">规则管理</view>
+
+  <view wx:if="{{loading}}" class="card loading-card">
+    <view class="loading-card__text">正在读取当前预约规则，请稍候。</view>
+  </view>
+
+  <view class="card admin-rule-card" wx:if="{{rule}}">
+    <view class="admin-rule-card__title">当前生效规则</view>
+    <view class="admin-rule-card__row">
+      <view class="admin-rule-card__label">开放时间</view>
+      <view class="admin-rule-card__value">{{rule.start_hour}} - {{rule.end_hour}}</view>
+    </view>
+    <view class="admin-rule-card__row">
+      <view class="admin-rule-card__label">最多提前预约</view>
+      <view class="admin-rule-card__value">{{rule.max_days_in_advance}} 天</view>
+    </view>
+    <view class="admin-rule-card__row">
+      <view class="admin-rule-card__label">单次最长时长</view>
+      <view class="admin-rule-card__value">{{rule.max_duration_minutes}} 分钟</view>
+    </view>
+    <view class="admin-rule-card__row">
+      <view class="admin-rule-card__label">背靠背预约</view>
+      <view class="admin-rule-card__value">允许背靠背预约</view>
+    </view>
+    <view class="admin-rule-card__update">最近更新：{{updatedAtText || '暂无记录'}}</view>
+  </view>
+
+  <view class="card admin-rule-form" wx:if="{{rule}}">
+    <view class="admin-rule-form__title">修改预约规则</view>
+
+    <view class="field-row">
+      <view class="field-half">
+        <view class="field-label">开放开始时间</view>
+        <input class="input" data-key="startHour" value="{{form.startHour}}" placeholder="例如 08:00" maxlength="5" bindinput="updateField" disabled="{{saving || loading}}" />
+      </view>
+      <view class="field-half">
+        <view class="field-label">开放结束时间</view>
+        <input class="input" data-key="endHour" value="{{form.endHour}}" placeholder="例如 20:00" maxlength="5" bindinput="updateField" disabled="{{saving || loading}}" />
+      </view>
+    </view>
+    <view class="form-hint">请使用 24 小时制 HH:mm，开始时间必须早于结束时间。</view>
+
+    <view class="field-row">
+      <view class="field-half">
+        <view class="field-label">提前预约天数</view>
+        <input class="input" type="number" data-key="maxDaysInAdvance" value="{{form.maxDaysInAdvance}}" placeholder="例如 14" bindinput="updateField" disabled="{{saving || loading}}" />
+      </view>
+      <view class="field-half">
+        <view class="field-label">最长时长（分钟）</view>
+        <input class="input" type="number" data-key="maxDurationMinutes" value="{{form.maxDurationMinutes}}" placeholder="例如 180" bindinput="updateField" disabled="{{saving || loading}}" />
+      </view>
+    </view>
+    <view class="form-hint">提前预约天数填写 0 表示只能预约当天；最长时长按分钟填写。</view>
+
+    <view class="switch-row">
+      <view class="switch-row__content">
+        <view class="switch-row__title">背靠背预约</view>
+        <view class="switch-row__desc">按最新需求固定支持，会议结束后可无缝衔接下一场会议，首尾相接不视为冲突。</view>
+      </view>
+      <switch checked="{{true}}" disabled="{{true}}" color="#335c3b" />
+    </view>
+
+    <view class="admin-rule-form__actions">
+      <button class="button-ghost admin-rule-form__button" bindtap="resetForm" disabled="{{saving || loading}}">恢复已保存</button>
+      <button class="button-primary admin-rule-form__button" loading="{{saving}}" disabled="{{saving || loading}}" bindtap="submitRule">保存规则</button>
+    </view>
+  </view>
+
+  <view class="card guide-card" wx:if="{{rule}}">
+    <view class="guide-card__title">规则生效说明</view>
+    <view wx:for="{{guideItems}}" wx:key="key" class="guide-card__item">{{index + 1}}. {{item.text}}</view>
+  </view>
+
+  <view class="card guide-card" wx:if="{{rule}}">
+    <view class="guide-card__title">边界场景提醒</view>
+    <view wx:for="{{boundaryItems}}" wx:key="key" class="guide-card__item">{{index + 1}}. {{item.text}}</view>
+  </view>
+
+  <view wx:if="{{!loading && !rule}}" class="card empty-card">
+    <view class="empty-card__title">暂无规则数据</view>
+    <view class="empty-card__text">请先确认后端服务和规则数据是否正常加载。</view>
+  </view>
+</view>

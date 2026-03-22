@@ -1,0 +1,193 @@
+<view class="page">
+  <view class="section-row">
+    <view class="section-title">会议室资源</view>
+    <view class="section-link" bindtap="openCreateForm">新增</view>
+  </view>
+
+  <view class="card filter-card">
+    <view class="field-label">楼层</view>
+    <picker mode="selector" range="{{floorOptions}}" range-key="label" value="{{floorPickerIndex}}" bindchange="onFloorChange" disabled="{{loading || deletingId || saving}}">
+      <view class="picker">{{floorOptions[floorPickerIndex].label}}</view>
+    </picker>
+
+    <view class="field-label filter-card__label">状态</view>
+    <picker mode="selector" range="{{filterStatusOptions}}" range-key="label" value="{{filterStatusIndex}}" bindchange="onFilterStatusChange" disabled="{{loading || deletingId || saving}}">
+      <view class="picker">{{filterStatusOptions[filterStatusIndex].label}}</view>
+    </picker>
+
+    <view class="field-label filter-card__label">关键词</view>
+    <input class="input" placeholder="搜索名称、位置或设备" value="{{filters.keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearch" disabled="{{loading || deletingId || saving}}" />
+
+    <view class="filter-card__actions">
+      <button class="button-primary filter-card__button" bindtap="onSearch" loading="{{loading}}" disabled="{{loading || deletingId || saving}}">查询</button>
+      <button class="button-ghost filter-card__button" bindtap="onReset" disabled="{{loading || deletingId || saving}}">重置</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="result-summary">正在加载会议室列表...</view>
+  <view wx:else class="result-summary">当前共 {{rooms.length}} 个会议室</view>
+
+  <view wx:if="{{loading}}" class="card loading-card">
+    <view class="loading-card__text">系统正在根据当前筛选条件刷新会议室列表，请稍候。</view>
+  </view>
+
+  <view class="card admin-room-form" wx:if="{{showForm}}">
+    <view class="admin-room-form__title">{{editId ? '编辑会议室' : '新增会议室'}}</view>
+
+    <view class="field-block">
+      <view class="field-label">会议室名称</view>
+      <input class="input" data-key="name" value="{{form.name}}" placeholder="请输入会议室名称" bindinput="updateField" disabled="{{saving}}" />
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">位置</view>
+      <input class="input" data-key="location" value="{{form.location}}" placeholder="请输入位置" bindinput="updateField" disabled="{{saving}}" />
+    </view>
+
+    <view class="field-row">
+      <view class="field-half">
+        <view class="field-label">楼层</view>
+        <input class="input" data-key="floor" value="{{form.floor}}" placeholder="例如 3F" bindinput="updateField" disabled="{{saving}}" />
+      </view>
+      <view class="field-half">
+        <view class="field-label">容量</view>
+        <input class="input" type="number" data-key="capacity" value="{{form.capacity}}" placeholder="人数" bindinput="updateField" disabled="{{saving}}" />
+      </view>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">设备</view>
+      <input class="input" data-key="equipment" value="{{form.equipment}}" placeholder="用逗号分隔，例如 投影, 白板" bindinput="updateField" disabled="{{saving}}" />
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">状态</view>
+      <picker mode="selector" range="{{statusOptions}}" value="{{formStatusIndex}}" bindchange="updateStatus" disabled="{{saving}}">
+        <view class="picker">{{statusTexts[form.status]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">说明</view>
+      <textarea class="textarea" data-key="description" value="{{form.description}}" placeholder="请输入会议室说明" bindinput="updateField" disabled="{{saving}}"></textarea>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">备注</view>
+      <textarea class="textarea" data-key="remarks" value="{{form.remarks}}" placeholder="例如桌席位、专用场景等" bindinput="updateField" disabled="{{saving}}"></textarea>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">设备故障标记</view>
+      <textarea class="textarea" data-key="faultNote" value="{{form.faultNote}}" placeholder="如有设备故障或异常，请填写说明" bindinput="updateField" disabled="{{saving}}"></textarea>
+    </view>
+
+    <view class="admin-room-form__actions">
+      <button class="button-ghost admin-room-form__button" bindtap="closeForm" disabled="{{saving}}">取消</button>
+      <button class="button-primary admin-room-form__button" loading="{{saving}}" disabled="{{saving}}" bindtap="submitForm">保存</button>
+    </view>
+  </view>
+
+  <view wx:for="{{rooms}}" wx:key="id" class="card admin-room-card">
+    <view class="admin-room-card__top">
+      <view>
+        <view class="admin-room-card__name">{{item.name}}</view>
+        <view class="muted">{{item.location}} · {{item.floor}} · 容纳 {{item.capacity}} 人</view>
+      </view>
+      <view class="{{item.statusClass}}">{{item.statusText}}</view>
+    </view>
+    <view class="admin-room-card__meta">设备：{{item.equipmentText}}</view>
+    <view class="admin-room-card__meta">说明：{{item.description}}</view>
+    <view class="admin-room-card__meta">备注：{{item.remarksText}}</view>
+    <view class="admin-room-card__meta admin-room-card__fault">设备故障：{{item.faultText}}</view>
+    <view class="admin-room-card__actions">
+      <view class="admin-room-card__action {{loading || deletingId || saving ? 'admin-room-card__action--disabled' : ''}}" data-id="{{item.id}}" bindtap="openEditForm">编辑会议室</view>
+      <view class="admin-room-card__action admin-room-card__action--danger {{loading || deletingId || saving ? 'admin-room-card__action--disabled' : ''}}" data-id="{{item.id}}" bindtap="deleteRoom">{{deletingId === item.id ? '删除中...' : '删除会议室'}}</view>
+    </view>
+  </view>
+
+  <view class="section-title admin-room-section-title">特殊时段设置</view>
+
+  <view class="card special-rule-form">
+    <view class="special-rule-form__title">{{editingRuleId ? '编辑锁定规则' : '新增锁定规则'}}</view>
+
+    <view class="field-block">
+      <view class="field-label">会议室</view>
+      <picker mode="selector" range="{{roomRuleOptions}}" range-key="label" value="{{roomRuleIndex}}" bindchange="onRuleRoomChange" disabled="{{loading || ruleSaving}}">
+        <view class="picker">{{roomRuleOptions.length ? roomRuleOptions[roomRuleIndex].label : '暂无会议室'}}</view>
+      </picker>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">锁定方式</view>
+      <picker mode="selector" range="{{ruleModeOptions}}" range-key="label" value="{{ruleModeIndex}}" bindchange="onRuleModeChange" disabled="{{loading || ruleSaving}}">
+        <view class="picker">{{ruleModeOptions[ruleModeIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field-block" wx:if="{{specialRuleForm.mode === 'weekly'}}">
+      <view class="field-label">星期</view>
+      <picker mode="selector" range="{{weekdayOptions}}" range-key="label" value="{{weekdayIndex}}" bindchange="onWeekdayChange" disabled="{{loading || ruleSaving}}">
+        <view class="picker">{{weekdayOptions[weekdayIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field-block" wx:if="{{specialRuleForm.mode === 'date'}}">
+      <view class="field-label">指定日期</view>
+      <picker mode="date" value="{{specialRuleForm.date}}" data-key="date" bindchange="updateSpecialRuleField" disabled="{{loading || ruleSaving}}">
+        <view class="picker">{{specialRuleForm.date}}</view>
+      </picker>
+    </view>
+
+    <view class="field-row">
+      <view class="field-half">
+        <view class="field-label">开始时间</view>
+        <picker mode="time" value="{{specialRuleForm.startTime}}" data-key="startTime" bindchange="updateSpecialRuleField" disabled="{{loading || ruleSaving}}">
+          <view class="picker">{{specialRuleForm.startTime}}</view>
+        </picker>
+      </view>
+      <view class="field-half">
+        <view class="field-label">结束时间</view>
+        <picker mode="time" value="{{specialRuleForm.endTime}}" data-key="endTime" bindchange="updateSpecialRuleField" disabled="{{loading || ruleSaving}}">
+          <view class="picker">{{specialRuleForm.endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">标题</view>
+      <input class="input" data-key="title" value="{{specialRuleForm.title}}" placeholder="例如 周五下午教育专用" bindinput="updateSpecialRuleField" disabled="{{loading || ruleSaving}}" />
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">锁定原因</view>
+      <textarea class="textarea" data-key="reason" value="{{specialRuleForm.reason}}" placeholder="请输入锁定原因，前端预约失败时会直接提示" bindinput="updateSpecialRuleField" disabled="{{loading || ruleSaving}}"></textarea>
+    </view>
+
+    <view class="admin-room-form__actions">
+      <button class="button-ghost admin-room-form__button" bindtap="resetSpecialRuleForm" disabled="{{loading || ruleSaving}}">恢复默认</button>
+      <button class="button-primary admin-room-form__button" bindtap="submitSpecialRule" loading="{{ruleSaving}}" disabled="{{loading || ruleSaving}}">{{editingRuleId ? '保存修改' : '新增规则'}}</button>
+    </view>
+  </view>
+
+  <view wx:for="{{specialRules}}" wx:key="id" class="card special-rule-card">
+    <view class="special-rule-card__title">{{item.roomName}}</view>
+    <view class="special-rule-card__meta">类型：{{item.modeText}} · {{item.start_time}}-{{item.end_time}}</view>
+    <view class="special-rule-card__meta">标题：{{item.title}}</view>
+    <view class="special-rule-card__meta">原因：{{item.reason}}</view>
+    <view class="admin-room-card__actions">
+      <view class="admin-room-card__action {{loading || ruleSaving ? 'admin-room-card__action--disabled' : ''}}" data-id="{{item.id}}" bindtap="editSpecialRule">编辑规则</view>
+      <view class="admin-room-card__action admin-room-card__action--danger {{loading || ruleSaving ? 'admin-room-card__action--disabled' : ''}}" data-id="{{item.id}}" bindtap="deleteSpecialRule">删除规则</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !specialRules.length}}" class="card empty-card">
+    <view class="empty-card__title">暂无特殊锁定规则</view>
+    <view class="empty-card__text">可在上方配置每周重复或指定日期的特殊时段锁定。</view>
+  </view>
+
+  <view wx:if="{{!loading && !rooms.length}}" class="card empty-card">
+    <view class="empty-card__title">暂无符合条件的会议室</view>
+    <view class="empty-card__text">可以调整楼层、状态或关键词后重新查询。</view>
+  </view>
+</view>

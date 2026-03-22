@@ -1,0 +1,49 @@
+.login-hero {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.login-hero__title,
+.login-user-card__name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #233226;
+}
+
+.login-hero__desc,
+.login-user-card__meta,
+.login-hero__tip {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #566454;
+}
+
+.login-hero__item {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #61705f;
+}
+
+.login-hero__button {
+  margin-top: 22rpx;
+}
+
+.login-hero__tip {
+  color: #7a6b45;
+}
+
+.login-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 10rpx;
+}
+
+.login-action {
+  flex: 1;
+}
+
+.login-logout {
+  margin-top: 10rpx;
+}

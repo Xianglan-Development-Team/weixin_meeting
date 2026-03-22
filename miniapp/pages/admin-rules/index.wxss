@@ -1,0 +1,110 @@
+.admin-rule-card,
+.admin-rule-form,
+.guide-card,
+.loading-card,
+.empty-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.admin-rule-card__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  font-size: 28rpx;
+  color: #475444;
+  line-height: 1.8;
+  margin-top: 10rpx;
+}
+
+.admin-rule-card__title,
+.admin-rule-form__title,
+.guide-card__title,
+.empty-card__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #263324;
+}
+
+.admin-rule-card__label {
+  color: #6b756a;
+}
+
+.admin-rule-card__value {
+  text-align: right;
+}
+
+.admin-rule-card__update {
+  margin-top: 18rpx;
+  font-size: 24rpx;
+  color: #788273;
+}
+
+.field-row {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.field-half {
+  flex: 1;
+}
+
+.form-hint {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #6b756a;
+  line-height: 1.7;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-top: 24rpx;
+  padding: 22rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f5f8f1;
+  border: 1rpx solid #d8e2d6;
+}
+
+.switch-row__content {
+  flex: 1;
+}
+
+.switch-row__title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #263324;
+}
+
+.switch-row__desc,
+.guide-card__item,
+.loading-card__text,
+.empty-card__text {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #4f5b4d;
+  line-height: 1.7;
+}
+
+.switch-row switch {
+  opacity: 0.8;
+}
+
+.admin-rule-form__actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.admin-rule-form__button {
+  flex: 1;
+}
+
+.guide-card__item:first-child,
+.loading-card__text,
+.empty-card__text {
+  margin-top: 16rpx;
+}

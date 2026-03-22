@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/index",
+    "pages/profile/index",
+    "pages/rooms/index",
+    "pages/calendar/index",
+    "pages/room-detail/index",
+    "pages/reserve/index",
+    "pages/my-reservations/index",
+    "pages/notifications/index",
+    "pages/admin/index",
+    "pages/admin-users/index",
+    "pages/admin-rooms/index",
+    "pages/admin-reservations/index",
+    "pages/admin-rules/index",
+    "pages/admin-stats/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "会议室预约",
+    "navigationBarBackgroundColor": "#f6f7f2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#eef1e8",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,28 @@
+.notice-card,
+.empty-card {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.notice-card__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.notice-card__type {
+  display: inline-block;
+  margin-bottom: 12rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #edf2ea;
+  color: #335c3b;
+  font-size: 22rpx;
+}
+
+.notice-card__content {
+  font-size: 27rpx;
+  color: #3f4d3d;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}

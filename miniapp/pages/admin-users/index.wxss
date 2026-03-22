@@ -1,0 +1,59 @@
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #667462;
+}
+
+.user-filter-card,
+.user-card,
+.user-empty-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-filter-card__label {
+  margin-top: 18rpx;
+}
+
+.user-filter-card__button {
+  margin-top: 24rpx;
+}
+
+.user-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.user-card__name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #243325;
+}
+
+.user-card__meta,
+.user-card__tip,
+.user-empty-card {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #566454;
+}
+
+.user-card__tip {
+  color: #8a5a14;
+}
+
+.user-card__actions {
+  margin-top: 20rpx;
+}
+
+.user-card__button {
+  width: 100%;
+}

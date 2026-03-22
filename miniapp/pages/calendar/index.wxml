@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="card calendar-toolbar">
+    <view class="calendar-toolbar__title">会议室占用日历</view>
+    <view class="calendar-toolbar__desc">支持周视图和月视图查看各会议室占用情况，可按单个会议室筛选。</view>
+
+    <view class="field-label calendar-toolbar__label">基准日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange" disabled="{{loading}}">
+      <view class="picker">{{date}}</view>
+    </picker>
+
+    <view class="field-label calendar-toolbar__label">会议室筛选</view>
+    <picker mode="selector" range="{{roomOptions}}" range-key="label" value="{{roomPickerIndex}}" bindchange="onRoomChange" disabled="{{loading}}">
+      <view class="picker">{{roomOptions[roomPickerIndex].label}}</view>
+    </picker>
+
+    <view class="calendar-tabs">
+      <view wx:for="{{viewTabs}}" wx:key="value" class="calendar-tabs__item {{view === item.value ? 'calendar-tabs__item--active' : ''}}" data-view="{{item.value}}" bindtap="switchView">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card calendar-loading">正在加载日历数据，请稍候...</view>
+
+  <view wx:for="{{days}}" wx:for-item="day" wx:key="date" class="card calendar-day">
+    <view class="calendar-day__header">
+      <view class="calendar-day__date">{{day.short_label}}</view>
+      <view class="calendar-day__week">{{day.week_label}}{{day.is_today ? ' · 今日' : ''}}</view>
+    </view>
+
+    <view wx:for="{{day.rooms}}" wx:for-item="room" wx:key="id" class="calendar-room {{room.selected ? 'calendar-room--selected' : ''}}" data-room-id="{{room.id}}" data-date="{{day.date}}" bindtap="goRoomDetail">
+      <view class="calendar-room__top">
+        <view>
+          <view class="calendar-room__name">{{room.name}}</view>
+          <view class="calendar-room__meta">{{room.location}} · 容量 {{room.capacity}} 人</view>
+        </view>
+        <view class="{{room.statusClass}}">{{room.statusText}}</view>
+      </view>
+      <view class="calendar-room__meta">预约数：{{room.reservation_count}}</view>
+      <view wx:if="{{room.reservationSummary}}" class="calendar-room__summary">{{room.reservationSummary}}</view>
+      <view wx:if="{{room.has_special_lock}}" class="calendar-room__lock">特殊时段：{{room.specialLockText}}</view>
+      <view class="calendar-room__link">查看详情</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !days.length}}" class="card calendar-loading">当前条件下暂无可展示的日历数据。</view>
+</view>

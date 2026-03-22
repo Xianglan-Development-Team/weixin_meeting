@@ -1,0 +1,137 @@
+{
+  "users": [
+    {
+      "id": "u_admin",
+      "open_id": "demo-admin-openid",
+      "name": "系统管理员",
+      "department": "行政部",
+      "role": "admin",
+      "phone": "13800000000",
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    },
+    {
+      "id": "u_zhangsan",
+      "open_id": "demo-user-openid",
+      "name": "张三",
+      "department": "产品部",
+      "role": "user",
+      "phone": "13900000000",
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    }
+  ],
+  "meeting_rooms": [
+    {
+      "id": "room_0",
+      "name": "0号会议室",
+      "location": "505",
+      "floor": "5F",
+      "capacity": 40,
+      "equipment": ["投影", "白板", "答辩席", "音响"],
+      "status": "available",
+      "description": "博士学位答辩专用会议室，周五下午教育专用。",
+      "remarks": "桌席位 20 人；周五下午自动锁定。",
+      "cover_image": "",
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    },
+    {
+      "id": "room_1",
+      "name": "1号会议室",
+      "location": "607",
+      "floor": "6F",
+      "capacity": 15,
+      "equipment": ["投影", "白板"],
+      "status": "available",
+      "description": "适合中小型会议和日常讨论。",
+      "remarks": "桌席位 10 人。",
+      "cover_image": "",
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    },
+    {
+      "id": "room_2",
+      "name": "2号会议室",
+      "location": "407",
+      "floor": "4F",
+      "capacity": 20,
+      "equipment": ["投影", "白板", "电视"],
+      "status": "available",
+      "description": "适合部门例会和专题讨论。",
+      "remarks": "桌席位 12 人。",
+      "cover_image": "",
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    },
+    {
+      "id": "room_3",
+      "name": "3号会议室",
+      "location": "203",
+      "floor": "2F",
+      "capacity": 10,
+      "equipment": ["白板", "电视"],
+      "status": "available",
+      "description": "适合小型沟通和短会。",
+      "remarks": "桌席位 10 人。",
+      "cover_image": "",
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "res_001",
+      "room_id": "room_2",
+      "user_id": "u_zhangsan",
+      "title": "产品需求评审",
+      "reservation_date": "2026-03-20",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "attendee_count": 6,
+      "purpose": "讨论本周需求排期",
+      "status": "booked",
+      "created_at": "2026-03-20T09:20:00.000Z",
+      "updated_at": "2026-03-20T09:20:00.000Z"
+    }
+  ],
+  "booking_rules": [
+    {
+      "id": "default_rule",
+      "start_hour": "08:00",
+      "end_hour": "20:00",
+      "max_days_in_advance": 14,
+      "max_duration_minutes": 180,
+      "allow_continuous_booking": true,
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    }
+  ],
+  "special_rules": [
+    {
+      "id": "special_room_0_friday_pm",
+      "type": "locked",
+      "room_id": "room_0",
+      "mode": "weekly",
+      "weekday": 5,
+      "start_time": "14:00",
+      "end_time": "18:00",
+      "title": "周五下午教育专用",
+      "reason": "0号会议室周五下午为集中教育专用，当前时段不可预约。",
+      "enabled": true,
+      "created_at": "2026-03-20T09:00:00.000Z",
+      "updated_at": "2026-03-20T09:00:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notice_001",
+      "user_id": "u_zhangsan",
+      "reservation_id": "res_001",
+      "type": "reservation_success",
+      "title": "预约成功",
+      "content": "你已成功预约2号会议室，时间为 10:00-11:00。",
+      "is_read": false,
+      "created_at": "2026-03-20T09:21:00.000Z"
+    }
+  ]
+}

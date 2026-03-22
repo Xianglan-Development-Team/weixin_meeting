@@ -1,0 +1,26 @@
+.reservation-card,
+.empty-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.reservation-card__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.reservation-card__meta {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #4a5648;
+}
+
+.reservation-card__actions {
+  margin-top: 18rpx;
+}
+
+.reservation-card__button {
+  margin-left: 0;
+  margin-right: auto;
+}

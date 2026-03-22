@@ -1,0 +1,9 @@
+<view class="page">
+  <view wx:if="{{notifications.length === 0}}" class="card empty-card muted">暂无通知</view>
+  <view wx:for="{{notifications}}" wx:key="id" class="card notice-card">
+    <view class="notice-card__type">{{item.typeText}}</view>
+    <view class="notice-card__title">{{item.title}}</view>
+    <view class="notice-card__content">{{item.content}}</view>
+    <view class="muted">{{item.createdAtText}}</view>
+  </view>
+</view>
