@@ -7,15 +7,11 @@ function cloneUser(user) {
 App({
   onLaunch() {
     const storedUser = wx.getStorageSync('currentUserProfile');
-    const storedUserId = wx.getStorageSync('currentUserId');
 
     if (storedUser && storedUser.id) {
       this.setCurrentUserProfile(storedUser);
-      return;
-    }
-
-    if (storedUserId) {
-      this.setCurrentUser(storedUserId);
+    } else {
+      this.clearCurrentUser();
     }
   },
 
@@ -52,16 +48,6 @@ App({
     wx.setStorageSync('currentUserId', nextUser.id);
     wx.setStorageSync('currentUserProfile', nextUser);
     return this.getCurrentUser();
-  },
-
-  setCurrentUser(userId) {
-    const currentUser = this.globalData.currentUser;
-    if (currentUser && currentUser.id === userId) {
-      return this.getCurrentUser();
-    }
-
-    this.clearCurrentUser();
-    return null;
   },
 
   clearCurrentUser() {

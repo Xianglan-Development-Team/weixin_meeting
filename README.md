@@ -277,3 +277,4 @@ node backend/server.js
 - `docs/api-design.md`
 - `docs/test-record.md`
 - `docs/api-acceptance.md`
+- `docs/wechat-login-setup.md`

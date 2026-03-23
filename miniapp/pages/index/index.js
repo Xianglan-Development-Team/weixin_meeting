@@ -4,10 +4,14 @@ const { getCurrentUser, isAdminUser, isLoggedIn } = require('../../utils/auth');
 
 Page({
   data: {
+    uiVersion: 'v3.1',
     today: '',
     availableCount: 0,
     rooms: [],
     todayReservations: [],
+    reservationPreview: [],
+    reservationOverflowCount: 0,
+    statusCards: [],
     loading: true,
     currentUserName: '',
     currentUserRoleText: '',
@@ -36,25 +40,66 @@ Page({
     this.setData({ loading: true });
     try {
       const data = await request({ url: '/dashboard' });
+      const rooms = data.rooms.map((item) => ({
+        ...item,
+        statusText: roomStatusText(item.status),
+        statusClass: roomStatusClass(item.status),
+        specialLockText: item.has_special_lock ? `特殊时段 ${item.special_locks.length} 条` : '常规开放',
+        quickMeta: item.has_special_lock ? '今日有特殊规则' : '可直接查看详情',
+      }));
+      const statusCards = this.buildStatusCards(rooms);
+      const todayReservations = data.todayReservations.map((item) => ({
+        ...item,
+        roomName: item.room ? item.room.name : '未知会议室',
+        userName: item.user ? item.user.name : '未知用户',
+      }));
+
       this.setData({
         today: data.today,
         availableCount: data.availableCount,
-        rooms: data.rooms.map((item) => ({
-          ...item,
-          statusText: roomStatusText(item.status),
-          statusClass: roomStatusClass(item.status),
-        })),
-        todayReservations: data.todayReservations.map((item) => ({
-          ...item,
-          roomName: item.room ? item.room.name : '未知会议室',
-          userName: item.user ? item.user.name : '未知用户',
-        })),
+        rooms,
+        todayReservations,
+        reservationPreview: todayReservations.slice(0, 3),
+        reservationOverflowCount: Math.max(todayReservations.length - 3, 0),
+        statusCards,
         loading: false,
       });
     } catch (error) {
       this.setData({ loading: false });
       wx.showToast({ title: error.message, icon: 'none' });
     }
+  },
+
+  buildStatusCards(rooms) {
+    const total = rooms.length;
+    const countByStatus = (status) => rooms.filter((item) => item.status === status).length;
+
+    return [
+      {
+        key: 'available',
+        label: '空闲',
+        value: countByStatus('available'),
+        accent: 'status-strip__item--ok',
+      },
+      {
+        key: 'in_use',
+        label: '使用中',
+        value: countByStatus('in_use'),
+        accent: 'status-strip__item--busy',
+      },
+      {
+        key: 'reserved',
+        label: '已预约',
+        value: countByStatus('reserved'),
+        accent: 'status-strip__item--warn',
+      },
+      {
+        key: 'locked',
+        label: '锁定',
+        value: total - countByStatus('available') - countByStatus('in_use') - countByStatus('reserved'),
+        accent: 'status-strip__item--lock',
+      },
+    ];
   },
 
   goRooms() {

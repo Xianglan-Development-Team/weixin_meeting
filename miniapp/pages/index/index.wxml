@@ -1,50 +1,75 @@
 <view class="page">
-  <view class="card hero">
-    <view class="hero__label">今日总览</view>
-    <view class="hero__date">{{today}}</view>
-    <view class="hero__count">空闲会议室 {{availableCount}} 间</view>
-    <view class="hero__actions">
-      <button class="button-primary hero__button" bindtap="goRooms">立即预约</button>
-      <button class="button-ghost hero__button" bindtap="goMyReservations">我的预约</button>
-    </view>
-    <view class="hero__calendar" bindtap="goCalendar">查看周/月占用日历</view>
-  </view>
-
-  <view class="card identity-card">
-    <view class="identity-card__label">当前登录状态</view>
-    <view class="identity-card__name">{{currentUserName}}</view>
-    <view class="identity-card__desc">{{currentUserRoleText}} · 系统会在登录后自动识别是否具备管理员权限，普通用户登录后才能预约和查看个人数据。</view>
-    <button wx:if="{{!isLoggedIn}}" class="button-primary identity-card__button" bindtap="goLogin">立即登录</button>
-    <view wx:else class="identity-card__actions">
-      <button class="button-primary identity-card__half" bindtap="goProfile">编辑资料</button>
-      <button class="button-ghost identity-card__half" bindtap="logout">退出登录</button>
-    </view>
-  </view>
-
-  <view class="section-title">今日会议室状态</view>
-  <view wx:for="{{rooms}}" wx:key="id" class="card room-card" data-id="{{item.id}}" bindtap="goRoomDetail">
-    <view class="room-card__top">
-      <view>
-        <view class="room-card__name">{{item.name}}</view>
-        <view class="muted">{{item.location}}</view>
+  <view class="card dashboard-card">
+    <view class="dashboard-card__top">
+      <view class="dashboard-card__meta">
+        <view class="dashboard-card__eyebrow">首页总览 · {{uiVersion}}</view>
+        <view class="dashboard-card__title">{{today}}</view>
+        <view class="dashboard-card__desc">{{isLoggedIn ? currentUserName : '未登录用户'}} · {{currentUserRoleText}}</view>
       </view>
-      <view class="{{item.statusClass}}">{{item.statusText}}</view>
+      <view class="dashboard-card__badge">空闲 {{availableCount}} / {{rooms.length}}</view>
     </view>
-    <view class="room-card__link">查看详情</view>
+
+    <view class="dashboard-card__tip">先看状态，再进预约；首页只保留最常用入口，减少来回滑动。</view>
+
+    <view class="status-strip">
+      <view wx:for="{{statusCards}}" wx:key="key" class="status-strip__item {{item.accent}}">
+        <view class="status-strip__value">{{item.value}}</view>
+        <view class="status-strip__label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="action-grid">
+      <button class="button-primary action-grid__button" bindtap="goRooms">立即预约</button>
+      <button class="button-ghost action-grid__button" bindtap="goCalendar">日历视图</button>
+      <button class="button-ghost action-grid__button" bindtap="goMyReservations">我的预约</button>
+      <button wx:if="{{!isLoggedIn}}" class="button-ghost action-grid__button" bindtap="goLogin">立即登录</button>
+      <button wx:elif="{{isAdmin}}" class="button-ghost action-grid__button" bindtap="goAdmin">进入管理</button>
+      <button wx:else class="button-ghost action-grid__button" bindtap="goProfile">编辑资料</button>
+    </view>
+
+    <view class="tool-row">
+      <text class="tool-row__link" bindtap="goNotifications">通知</text>
+      <text wx:if="{{isLoggedIn}}" class="tool-row__link" bindtap="goProfile">资料</text>
+      <text wx:if="{{isLoggedIn}}" class="tool-row__link" bindtap="logout">退出</text>
+      <text wx:if="{{!isLoggedIn}}" class="tool-row__link tool-row__link--muted" bindtap="goLogin">登录后查看个人数据</text>
+    </view>
   </view>
 
-  <view class="section-row">
-    <view class="section-title">今日安排</view>
-    <view>
-      <text class="section-link" bindtap="goNotifications">通知</text>
-      <text wx:if="{{isAdmin}}" class="section-link section-link--spaced" bindtap="goAdmin">管理</text>
-      <text wx:else class="section-link section-link--spaced section-link--muted" bindtap="goLogin">{{isLoggedIn ? '当前无管理权限' : '登录管理员'}}</text>
+  <view class="section-row section-row--compact">
+    <view class="section-title section-title--compact">会议室状态</view>
+    <text class="section-link" bindtap="goCalendar">周/月视图</text>
+  </view>
+
+  <view class="rooms-grid">
+    <view wx:for="{{rooms}}" wx:key="id" class="card room-tile" data-id="{{item.id}}" bindtap="goRoomDetail">
+      <view class="room-tile__top">
+        <view class="room-tile__name">{{item.name}}</view>
+        <view class="room-tile__chevron">></view>
+      </view>
+      <view class="room-tile__location">{{item.location}}</view>
+      <view class="room-tile__status">
+        <view class="{{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="room-tile__hint">{{item.specialLockText}}</view>
+      <view class="room-tile__meta">{{item.quickMeta}}</view>
     </view>
   </view>
-  <view wx:if="{{todayReservations.length === 0}}" class="card empty-card muted">今日暂无预约安排</view>
-  <view wx:for="{{todayReservations}}" wx:key="id" class="card schedule-card">
-    <view class="schedule-card__title">{{item.title}}</view>
-    <view class="muted">{{item.roomName}} · {{item.start_time}} - {{item.end_time}}</view>
-    <view class="muted">预约人：{{item.userName}}</view>
+
+  <view class="section-row section-row--compact">
+    <view class="section-title section-title--compact">今日安排</view>
+    <text class="section-caption">{{todayReservations.length}} 条</text>
+  </view>
+
+  <view class="card schedule-box">
+    <view wx:if="{{reservationPreview.length === 0}}" class="schedule-box__empty muted">今日暂无预约安排</view>
+    <view wx:for="{{reservationPreview}}" wx:key="id" class="schedule-row">
+      <view class="schedule-row__main">
+        <view class="schedule-row__title">{{item.title}}</view>
+        <view class="schedule-row__meta">{{item.roomName}} · {{item.userName}}</view>
+      </view>
+      <view class="schedule-row__time">{{item.start_time}}-{{item.end_time}}</view>
+    </view>
+
+    <view wx:if="{{reservationOverflowCount > 0}}" class="schedule-box__more" bindtap="goCalendar">还有 {{reservationOverflowCount}} 条，去日历继续看</view>
   </view>
 </view>
