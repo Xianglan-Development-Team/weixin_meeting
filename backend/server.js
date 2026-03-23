@@ -235,6 +235,22 @@ function canApplyAutoAdmin(user) {
   return !user || user.role_source !== 'manual';
 }
 
+function applyAutoAdminRole(user, identity) {
+  if (!user || !canApplyAutoAdmin(user)) {
+    return false;
+  }
+
+  const autoAdminSource = detectAutoAdminSource(identity || {});
+  if (!autoAdminSource || user.role === 'admin') {
+    return false;
+  }
+
+  user.role = 'admin';
+  user.role_source = autoAdminSource;
+  user.updated_at = nowIso();
+  return true;
+}
+
 function buildAuthGuide() {
   const wechatConfig = getWechatConfig();
   const adminConfig = getAdminBindConfig();
@@ -944,27 +960,22 @@ app.post('/api/auth/login', async (req, res) => {
 
     if (!user) {
       const now = nowIso();
-      const autoAdminSource = detectAutoAdminSource({ openId: session.openid, phone: '' });
-      const role = autoAdminSource ? 'admin' : 'user';
       user = {
         id: genId('user'),
         open_id: session.openid,
         name: buildUserName(session.openid),
         department: '待完善',
-        role,
-        role_source: autoAdminSource || 'default',
+        role: 'user',
+        role_source: 'default',
         phone: '',
         created_at: now,
         updated_at: now,
       };
+      applyAutoAdminRole(user, { openId: session.openid, phone: '' });
       db.users.push(user);
       writeDb(db);
     } else {
-      const autoAdminSource = detectAutoAdminSource({ openId: session.openid, phone: user.phone });
-      if (autoAdminSource && canApplyAutoAdmin(user) && user.role !== 'admin') {
-        user.role = 'admin';
-        user.role_source = autoAdminSource;
-        user.updated_at = nowIso();
+      if (applyAutoAdminRole(user, { openId: session.openid, phone: user.phone })) {
         writeDb(db);
       }
     }
@@ -1010,12 +1021,9 @@ app.put('/api/users/me', (req, res) => {
   user.name = checked.value.name;
   user.department = checked.value.department;
   user.phone = checked.value.phone;
-  const autoAdminSource = detectAutoAdminSource({ openId: user.open_id, phone: user.phone });
-  if (autoAdminSource && canApplyAutoAdmin(user) && user.role !== 'admin') {
-    user.role = 'admin';
-    user.role_source = autoAdminSource;
+  if (!applyAutoAdminRole(user, { openId: user.open_id, phone: user.phone })) {
+    user.updated_at = nowIso();
   }
-  user.updated_at = nowIso();
   writeDb(db);
 
   return ok(
